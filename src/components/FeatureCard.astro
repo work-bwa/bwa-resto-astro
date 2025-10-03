@@ -1,0 +1,32 @@
+---
+// FeatureCard.astro
+interface Props {
+  icon: string;
+  title: string;
+  description: string;
+  link?: string;
+}
+
+const { icon, title, description, link = '#' } = Astro.props;
+---
+
+<div class="flex flex-col gap-[54px] h-fit pt-6 min-h-[347px] w-[315px] bg-white rounded-3xl">
+  <div class="flex flex-col gap-6">
+    <div class="ml-[117px] mr-[118px] flex items-center justify-center h-20 w-20 rounded-full bg-primary/15">
+      <img src={icon} alt={title} class="h-[58px] w-[58px]" />
+    </div>
+    <h3 class="text-lg leading-[27px] font-semibold text-center">
+      {title}
+    </h3>
+    <p class="w-[267px] -mt-3 mx-6 text-[16px] leading-6 text-muted text-center">
+      {description}
+    </p>
+  </div>
+  <a
+    href={link}
+    class="w-full mt-auto h-[72px] flex items-center justify-center text-[16px] leading-6 font-semibold rounded-t-xl rounded-b-3xl transition-all duration-300 hover:bg-primary"
+  >
+    <span>View Details</span>
+    <img src="/assets/images/icons/arrow_right.svg" alt="" class="h-6 w-6" />
+  </a>
+</div>

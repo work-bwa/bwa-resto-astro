@@ -1,0 +1,73 @@
+---
+// PopularRestaurantCard.astro
+interface Props {
+  image: string;
+  rating: number;
+  reviewCount: string;
+  name: string;
+  location: string;
+  link?: string;
+  isActive?: boolean;
+}
+
+const { image, rating, reviewCount, name, location, link = '#', isActive = false } = Astro.props;
+const cardId = `card-${Math.random().toString(36).substr(2, 9)}`;
+---
+
+<div
+  class={`card group transition-all duration-300 relative h-[475px] rounded-3xl overflow-clip shrink-0 ${isActive ? 'w-[400px]' : 'w-[214px]'}`}
+  data-card-id={cardId}
+>
+  <img src={image} alt={name} class="object-cover w-full h-full" />
+  <div
+    class={`card-info transition-all duration-300 delay-100 ease-in-out gap-2 p-6 items-center absolute left-6 bottom-6 right-6 bg-white rounded-3xl ${isActive ? 'flex' : 'hidden'}`}
+  >
+    <div class="flex flex-col gap-1 w-[260px]">
+      <div class="flex items-center">
+        <img src="/assets/images/icons/star.svg" alt="" class="h-auto w-[18px] -mt-[3px] mr-[3px]" />
+        <p class="text-[16px] leading-6 font-semibold text-star mr-1">{rating}</p>
+        <p class="text-[16px] leading-6 text-muted">({reviewCount})</p>
+      </div>
+      <h3 class="text-lg leading-[27px] font-semibold">{name}</h3>
+      <div class="flex gap-1.5">
+        <img src="/assets/images/icons/Location.svg" alt="" class="h-6 w-6" />
+        <p class="text-[16px] leading-6 text-muted">{location}</p>
+      </div>
+    </div>
+    <a
+      href={link}
+      class="flex items-center justify-center h-9 w-9 rounded-xl bg-primary shrink-0 transition-all duration-300 hover:shadow-primary"
+    >
+      <img src="/assets/images/icons/sign_right.svg" alt="" />
+    </a>
+  </div>
+</div>
+
+<script define:vars={{ cardId }}>
+  document.addEventListener('DOMContentLoaded', () => {
+    const card = document.querySelector(`[data-card-id="${cardId}"]`);
+    const allCards = document.querySelectorAll('.card');
+
+    if (card) {
+      card.addEventListener('mouseenter', () => {
+        allCards.forEach(c => {
+          c.classList.remove('w-[400px]');
+          c.classList.add('w-[214px]');
+          const info = c.querySelector('.card-info');
+          if (info) {
+            info.classList.remove('flex');
+            info.classList.add('hidden');
+          }
+        });
+
+        card.classList.remove('w-[214px]');
+        card.classList.add('w-[400px]');
+        const info = card.querySelector('.card-info');
+        if (info) {
+          info.classList.remove('hidden');
+          info.classList.add('flex');
+        }
+      });
+    }
+  });
+</script>

@@ -1,0 +1,215 @@
+---
+// src/components/ChefSection.astro
+const chefs = [
+  {
+    name: 'Budi Santoso',
+    category: 'Indonesian Cuisine',
+    location: 'Jakarta, Indonesia',
+    experience: '15 Tahun',
+    restaurant: 'Nusantara Kitchen',
+    image: '/assets/images/thumbnails/chef-1.jpg',
+    restaurantImage: '/assets/images/thumbnails/resto-4.png'
+  },
+  {
+    name: 'Sarah Wijaya',
+    category: 'Pastry & Dessert',
+    location: 'Bandung, Indonesia',
+    experience: '10 Tahun',
+    restaurant: 'Sweet Dreams Bakery',
+    image: '/assets/images/thumbnails/chef-2.jpg',
+    restaurantImage: '/assets/images/thumbnails/resto-chef-2.jpg'
+  },
+  {
+    name: 'Ahmad Hidayat',
+    category: 'Seafood Specialist',
+    location: 'Surabaya, Indonesia',
+    experience: '12 Tahun',
+    restaurant: 'Ocean Pearl Restaurant',
+    image: '/assets/images/thumbnails/chef-3.jpg',
+    restaurantImage: '/assets/images/thumbnails/resto-chef-3.jpg'
+  },
+  {
+    name: 'Made Wirawan',
+    category: 'Grill & BBQ',
+    location: 'Bali, Indonesia',
+    experience: '18 Tahun',
+    restaurant: 'Bali Grill House',
+    image: '/assets/images/thumbnails/chef-4.jpg',
+    restaurantImage: '/assets/images/thumbnails/resto-chef-4.jpg'
+  }
+];
+---
+
+<section class="mt-[60px] mb-[123px] flex justify-center">
+  <div class="flex items-center gap-[64px] w-[1321px]">
+    <div class="tab-content relative h-[848px] w-[660px]">
+      <div class="absolute left-[60px] right-10 h-full w-[560px] rounded-3xl overflow-clip">
+        <img
+          id="chef-image"
+          src={chefs[0].image}
+          alt={chefs[0].name}
+          class="object-cover w-full h-full"
+          loading="lazy"
+        />
+      </div>
+      <div class="absolute top-10 right-0 px-[46px] py-[30px] flex flex-col items-center h-[203px] w-[179px] bg-white rounded-3xl drop-shadow-custom">
+        <div class="mb-3 flex items-center justify-center h-20 w-20 bg-[#FFF7ED] rounded-full">
+          <img src="/assets/images/icons/shield.svg" alt="" class="h-[50px] w-[50px] shrink-0" />
+        </div>
+        <div class="w-[87px] text-center">
+          <p id="experience-years" class="text-lg leading-[27px] font-semibold">
+            {chefs[0].experience}
+          </p>
+          <p class="text-[16px] leading-6 text-muted">Experience</p>
+        </div>
+      </div>
+      <div class="p-6 absolute left-0 bottom-10 flex items-center gap-3 h-auto w-[330px] rounded-3xl bg-white drop-shadow-custom2">
+        <div class="h-[132px] w-[96px] rounded-xl overflow-clip shrink-0">
+          <img
+            id="resto-image"
+            src={chefs[0].restaurantImage}
+            alt={chefs[0].restaurant}
+            class="object-cover w-full h-full"
+            loading="lazy"
+          />
+        </div>
+        <div class="w-[174px] h-auto">
+          <div class="flex flex-col gap-6">
+            <div class="flex flex-col gap-1">
+              <span class="text-[16px] leading-6 text-muted">Chef at restaurant:</span>
+              <p id="resto-name" class="text-lg leading-[27px] font-semibold">
+                {chefs[0].restaurant}
+              </p>
+            </div>
+            <a href="#" class="flex text-[16px] leading-6 font-semibold text-primary">
+              <span>View Details</span>
+              <div class="flex items-center justify-center h-6 w-6 shrink-0">
+                <img src="/assets/images/icons/arrow_right.svg" alt="" class="opacity-0" />
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-8 w-[596px]">
+      <div class="flex flex-col gap-1">
+        <span class="text-[18px] leading-6 font-semibold text-secondary uppercase">
+          Chef Profesional Kami
+        </span>
+        <h2 class="w-full text-nowrap text-[32px] leading-[48px] font-semibold">
+          Chef Berpengalaman
+        </h2>
+      </div>
+
+      <div class="tab-menu flex flex-col gap-5">
+        {chefs.map((chef, index) => (
+          <div
+            class={`tab-item cursor-pointer p-6 flex flex-col gap-1.5 h-[141px] w-[596px] rounded-3xl group transition-all duration-300 hover:bg-white ${index === 0 ? 'bg-white' : ''}`}
+            data-index={index}
+          >
+            <span class="text-[16px] leading-6 font-medium text-muted uppercase">
+              {chef.category}
+            </span>
+            <div class="w-full flex items-center justify-between">
+              <h2 class="text-[22px] leading-[33px] font-semibold line-clamp-1 mr-0.5">
+                {chef.name}
+              </h2>
+              <a
+                href={`/chef/${chef.name.toLowerCase().replace(' ', '-')}`}
+                class={`flex text-[16px] leading-6 font-medium text-primary shrink-0 ${index === 0 ? 'opacity-100' : 'opacity-0'}`}
+              >
+                <span>Lihat Profil</span>
+                <div class="flex items-center justify-center h-6 w-6 shrink-0">
+                  <img src="/assets/images/icons/arrow_right.svg" alt="" class="opacity-0" />
+                </div>
+              </a>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <img src="/assets/images/icons/Location.svg" alt="" class="h-6 w-6" />
+              <p class="text-[16px] leading-6 text-muted">{chef.location}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <a
+        href="/chef"
+        class="mt-[30px] w-fit flex items-center justify-center text-[16px] leading-6 font-semibold px-7 py-4 bg-primary rounded-xl transition-all duration-300 hover:shadow-primary"
+      >
+        <span>Lihat Semua Chef</span>
+        <img src="/assets/images/icons/arrow_right.svg" alt="" class="h-6 w-6 shrink-0" />
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  const chefData = [
+    {
+      name: 'Budi Santoso',
+      experience: '15 Tahun',
+      restaurant: 'Nusantara Kitchen',
+      image: '/assets/images/thumbnails/chef-1.jpg',
+      restaurantImage: '/assets/images/thumbnails/resto-4.png'
+    },
+    {
+      name: 'Sarah Wijaya',
+      experience: '10 Tahun',
+      restaurant: 'Sweet Dreams Bakery',
+      image: '/assets/images/thumbnails/chef-2.jpg',
+      restaurantImage: '/assets/images/thumbnails/near-resto-1.jpg'
+    },
+    {
+      name: 'Ahmad Hidayat',
+      experience: '12 Tahun',
+      restaurant: 'Ocean Pearl Restaurant',
+      image: '/assets/images/thumbnails/chef-3.jpg',
+      restaurantImage: '/assets/images/thumbnails/near-resto-2.jpg'
+    },
+    {
+      name: 'Made Wirawan',
+      experience: '18 Tahun',
+      restaurant: 'Bali Grill House',
+      image: '/assets/images/thumbnails/chef-4.jpg',
+      restaurantImage: '/assets/images/thumbnails/near-resto-3.jpg'
+    }
+  ];
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const tabItems = document.querySelectorAll('.tab-item');
+    const chefImage = document.getElementById('chef-image') as HTMLImageElement;
+    const experienceYears = document.getElementById('experience-years');
+    const restoName = document.getElementById('resto-name');
+    const restoImage = document.getElementById('resto-image') as HTMLImageElement;
+
+    function updateContent(index: number) {
+      const chef = chefData[index];
+      if (chefImage) chefImage.src = chef.image;
+      if (experienceYears) experienceYears.textContent = chef.experience;
+      if (restoName) restoName.textContent = chef.restaurant;
+      if (restoImage) restoImage.src = chef.restaurantImage;
+    }
+
+    function setActiveTab(index: number) {
+      tabItems.forEach((tab, i) => {
+        if (i === index) {
+          tab.classList.add('bg-white');
+          const link = tab.querySelector('a');
+          if (link) link.classList.replace('opacity-0', 'opacity-100');
+        } else {
+          tab.classList.remove('bg-white');
+          const link = tab.querySelector('a');
+          if (link) link.classList.replace('opacity-100', 'opacity-0');
+        }
+      });
+    }
+
+    tabItems.forEach((tab, index) => {
+      tab.addEventListener('click', () => {
+        setActiveTab(index);
+        updateContent(index);
+      });
+    });
+  });
+</script>

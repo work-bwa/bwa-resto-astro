@@ -1,0 +1,138 @@
+---
+// Header.astro
+---
+
+<header class="px-[60px] mt-[60px]">
+  <div class="flex justify-between items-center min-w-[1320px] h-14">
+    <nav>
+      <ul class="flex gap-[30px]">
+        <!-- Home -->
+        <li class="group flex flex-col justify-between h-[28px]">
+          <a href="/" class="text-[16px] leading-[24px] font-medium">Beranda</a>
+          <span class="transition-all duration-300 h-0.5 w-full rounded-full bg-secondary opacity-0 group-hover:opacity-100"></span>
+        </li>
+
+        <!-- Reservasi -->
+        <li class="group flex flex-col justify-between h-[28px]">
+          <a href="/reservasi" class="text-[16px] leading-[24px] font-medium">Reservasi</a>
+          <span class="transition-all duration-300 h-0.5 w-full rounded-full bg-secondary opacity-0 group-hover:opacity-100"></span>
+        </li>
+
+        <!-- About Us -->
+        <li class="group flex flex-col justify-between h-[28px]">
+          <a href="/tentang-kami" class="text-[16px] leading-[24px] font-medium">Tentang Kami</a>
+          <span class="transition-all duration-300 h-0.5 w-full rounded-full bg-secondary opacity-0 group-hover:opacity-100"></span>
+        </li>
+
+        <!-- Category Dropdown -->
+        <li class="dropdown relative flex flex-col cursor-pointer">
+          <div class="flex items-center h-6 w-full">
+            <button type="button" class="dropdown-button text-[16px] leading-[24px] font-medium cursor-pointer w-full text-left">
+              Kategori Menu
+            </button>
+            <div class="flex items-center justify-center h-6 w-6 shrink-0">
+              <img src="/assets/images/icons/arrow_bottom.svg" alt="" class="dropdown-arrow transition-transform duration-300" />
+            </div>
+          </div>
+          <ul class="dropdown-menu z-50 opacity-0 flex transition-all duration-300 absolute top-full left-0 mt-2 min-w-[150px] flex-col gap-1.5 bg-white rounded-xl py-2.5 shadow-lg">
+            <li class="group">
+              <a href="#makanan-utama" class="block py-1.5 px-5 text-[16px] leading-[24px] font-medium transition-all duration-300 hover:bg-secondary/5">
+                Makanan Utama
+              </a>
+            </li>
+            <li class="group">
+              <a href="#minuman" class="block py-1.5 px-5 text-[16px] leading-[24px] font-medium transition-all duration-300 hover:bg-secondary/5">
+                Minuman
+              </a>
+            </li>
+            <li class="group">
+              <a href="#dessert" class="block py-1.5 px-5 text-[16px] leading-[24px] font-medium transition-all duration-300 hover:bg-secondary/5">
+                Dessert
+              </a>
+            </li>
+            <li class="group">
+              <a href="#paket" class="block py-1.5 px-5 text-[16px] leading-[24px] font-medium transition-all duration-300 hover:bg-secondary/5">
+                Paket Hemat
+              </a>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Logo -->
+    <a href="/">
+      <img
+        src="/assets/images/icons/logo-saya.svg"
+        alt="Logo Baksoku Restaurant"
+        class="h-[38px] w-auto"
+      />
+    </a>
+
+    <!-- Search and Login -->
+    <div class="flex gap-5">
+      <form class="group flex w-[322px] gap-2.5 py-4 px-7 bg-white rounded-[12px] transition-all duration-300 focus-within:ring-2 focus-within:ring-secondary hover:ring-2 hover:ring-secondary">
+        <div class="flex items-center justify-center h-6 w-6 shrink-0">
+          <img src="/assets/images/icons/search.svg" alt="" />
+        </div>
+        <input
+          type="text"
+          class="w-full text-[16px] font-medium leading-6 placeholder-placeholder group-hover:outline-none focus:outline-none"
+          placeholder="Search your favorite food"
+        />
+      </form>
+      <a
+        href="/login"
+        class="w-[104px] h-14 flex items-center justify-center bg-secondary/10 text-secondary text-[16px] font-semibold leading-6 rounded-[12px] transition-all duration-300 hover:shadow-secondary"
+      >
+        Log In
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const dropdownButtons = document.querySelectorAll<HTMLElement>(".dropdown-button");
+    const dropdownMenus = document.querySelectorAll<HTMLElement>(".dropdown-menu");
+    const dropdownArrows = document.querySelectorAll<HTMLElement>(".dropdown-arrow");
+
+    dropdownButtons.forEach((button, index) => {
+      const menu = dropdownMenus[index];
+      const arrow = dropdownArrows[index];
+
+      button.addEventListener("click", () => {
+        if (menu.classList.contains("opacity-0")) {
+          dropdownMenus.forEach((m) => {
+            m.classList.add("opacity-0");
+            m.classList.remove("opacity-100");
+          });
+          dropdownArrows.forEach((a) => a.classList.remove("rotate-180"));
+
+          menu.classList.remove("opacity-0");
+          menu.classList.add("opacity-100");
+          arrow.classList.add("rotate-180");
+        } else {
+          menu.classList.remove("opacity-100");
+          menu.classList.add("opacity-0");
+          arrow.classList.remove("rotate-180");
+        }
+      });
+    });
+
+    document.addEventListener("click", (event) => {
+      const target = event.target as Node;
+
+      dropdownButtons.forEach((button, index) => {
+        const menu = dropdownMenus[index];
+        const arrow = dropdownArrows[index];
+
+        if (!button.contains(target) && !menu.contains(target)) {
+          menu.classList.remove("opacity-100");
+          menu.classList.add("opacity-0");
+          arrow.classList.remove("rotate-180");
+        }
+      });
+    });
+  });
+</script>

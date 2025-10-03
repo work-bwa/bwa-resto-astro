@@ -1,0 +1,194 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroSlider from '../components/HeroSlider.astro';
+import FeatureCard from '../components/FeatureCard.astro';
+import RestaurantCard from '../components/RestaurantCard.astro';
+import PopularRestaurantCard from '../components/PopularRestaurantCard.astro';
+import ChefSection from '../components/ChefSection.astro';
+
+const features = [
+  {
+    icon: '/assets/images/icons/promo-special.svg',
+    title: 'Promo Spesial Member',
+    description: 'Dapatkan diskon hingga 20% untuk member setia kami',
+    link: '/promo'
+  },
+  {
+    icon: '/assets/images/icons/reservasi-mudah.svg',
+    title: 'Reservasi Mudah',
+    description: 'Booking online dalam 2 menit, meja Anda sudah siap saat tiba',
+    link: '/reservasi'
+  },
+  {
+    icon: '/assets/images/icons/harga-transparan.svg',
+    title: 'Harga Transparan',
+    description: 'Tidak ada biaya tersembunyi, harga di menu adalah harga final',
+    link: '/menu'
+  },
+  {
+    icon: '/assets/images/icons/kebersihan.svg',
+    title: 'Standar Kebersihan Tinggi',
+    description: 'Sertifikasi HACCP dan inspeksi rutin untuk keamanan pangan',
+    link: '/tentang-kami'
+  }
+];
+
+const nearbyRestaurants = [
+  {
+    image: '/assets/images/thumbnails/near-resto-1.jpg',
+    rating: 4.8,
+    reviewCount: '3.2K+',
+    name: 'Dapur Nusantara',
+    priceRange: 'IDR 35.000 - IDR 150.000',
+    link: '/restaurant/dapur-nusantara'
+  },
+  {
+    image: '/assets/images/thumbnails/near-resto-2.jpg',
+    rating: 5.0,
+    reviewCount: '3.6K+',
+    name: 'Split Ascent Restaurant',
+    priceRange: 'IDR 49.999 - IDR 560.000',
+    link: '/restaurant/split-ascent'
+  },
+  {
+    image: '/assets/images/thumbnails/near-resto-3.jpg',
+    rating: 5.0,
+    reviewCount: '11K+',
+    name: 'Daza Fracture Restaurant',
+    priceRange: 'IDR 29.999 - IDR 560.000',
+    link: '/restaurant/daza-fracture'
+  }
+];
+
+const popularRestaurants = [
+  {
+    image: '/assets/images/thumbnails/popular-resto-1.jpg',
+    rating: 4.9,
+    reviewCount: '2.3K+',
+    name: 'Warung Sunda Ibu Haji',
+    location: 'Bandung, Indonesia',
+    link: '/restaurant/warung-sunda'
+  },
+  {
+    image: '/assets/images/thumbnails/popular-resto-2.jpg',
+    rating: 4.8,
+    reviewCount: '1.8K+',
+    name: 'Rumah Makan Padang Sederhana',
+    location: 'Jakarta Selatan, Indonesia',
+    link: '/restaurant/padang-sederhana'
+  },
+  {
+    image: '/assets/images/thumbnails/popular-resto-3.jpg',
+    rating: 4.7,
+    reviewCount: '3.1K+',
+    name: 'Kedai Kopi Filosofi',
+    location: 'Yogyakarta, Indonesia',
+    link: '/restaurant/kopi-filosofi'
+  }
+];
+---
+
+<BaseLayout>
+  <HeroSlider />
+
+  <!-- Why Us Section -->
+  <section class="flex justify-center">
+    <div class="w-[1320px] m-[60px]">
+      <div class="flex w-fit mx-auto flex-col gap-1.5 text-center mb-[41px]">
+        <span class="text-[16px] leading-6 font-semibold text-secondary uppercase">
+          Keunggulan Kami
+        </span>
+        <h2 class="text-[28px] leading-[42px] font-semibold">
+          Mengapa pilih restaurant kami?
+        </h2>
+      </div>
+      <div class="flex w-full gap-5">
+        {features.map((feature) => (
+          <FeatureCard
+            icon={feature.icon}
+            title={feature.title}
+            description={feature.description}
+            link={feature.link}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Restaurant Section -->
+  <section class="flex justify-center">
+    <div class="flex items-center w-[1320px] m-[60px]">
+      <div class="w-[367px]">
+        <div class="flex flex-col gap-1.5">
+          <span class="text-[16px] leading-6 font-semibold text-secondary uppercase">
+            Pilihan Terbaik
+          </span>
+          <h2 class="w-full text-[28px] leading-[42px] font-semibold">
+            Restaurant Paling Populer
+          </h2>
+        </div>
+        <p class="mt-5 w-[360px] pr-5 text-[16px] leading-6 text-muted">
+          Restaurant pilihan terbaik berdasarkan rating pelanggan, kualitas
+          makanan, suasana nyaman, dan pelayanan yang memuaskan.
+        </p>
+        <a
+          href="/restaurant"
+          class="mt-14 flex items-center justify-center text-[16px] leading-6 font-semibold h-[56px] w-[238px] bg-primary rounded-xl transition-all duration-300 hover:shadow-primary"
+        >
+          <span>Lihat Semua</span>
+          <img src="/assets/images/icons/arrow_right.svg" alt="" class="h-6 w-6" />
+        </a>
+      </div>
+      <div class="ml-[85px] flex gap-5">
+        {popularRestaurants.map((resto, index) => (
+          <PopularRestaurantCard
+            image={resto.image}
+            rating={resto.rating}
+            reviewCount={resto.reviewCount}
+            name={resto.name}
+            location={resto.location}
+            link={resto.link}
+            isActive={index === 0}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Near You Restaurant Section -->
+  <section class="flex justify-center">
+    <div class="flex flex-col gap-[34px] w-[1321px] m-[60px]">
+      <div class="flex w-full items-center justify-between">
+        <div class="flex flex-col gap-1.5">
+          <span class="text-[16px] leading-6 font-semibold text-secondary uppercase">
+            Berdasarkan Lokasi
+          </span>
+          <h2 class="w-full text-nowrap text-[28px] leading-[42px] font-semibold">
+            Restaurant di Sekitar Anda
+          </h2>
+        </div>
+      </div>
+      <div class="flex gap-5">
+        {nearbyRestaurants.map((resto) => (
+          <RestaurantCard
+            image={resto.image}
+            rating={resto.rating}
+            reviewCount={resto.reviewCount}
+            name={resto.name}
+            priceRange={resto.priceRange}
+            link={resto.link}
+          />
+        ))}
+      </div>
+      <a
+        href="/restaurant"
+        class="mt-[22px] mx-auto flex items-center justify-center h-14 w-[238px] bg-primary rounded-xl text-[16px] leading-6 font-semibold transition-all duration-300 hover:shadow-primary"
+      >
+        <span>Lihat Semua</span>
+        <img src="/assets/images/icons/arrow_right.svg" alt="" class="h-6 w-6" />
+      </a>
+    </div>
+  </section>
+  <!-- Chef Section -->
+  <ChefSection />
+</BaseLayout>
